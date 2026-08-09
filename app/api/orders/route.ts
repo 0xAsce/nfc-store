@@ -12,6 +12,10 @@ export async function POST(request:Request){
   const deliveryFee=getDeliveryFee(wilaya); if(!deliveryFee)return NextResponse.json({error:"Invalid Wilaya."},{status:400});
   if(body.paymentMethod!=="Cash on Delivery")return NextResponse.json({error:"Invalid payment method."},{status:400});
   const total=CARD_PRICE*quantity+deliveryFee;const orderId=`NDC-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
+  console.log(
+  "Google Sheets URL configured:",
+  !!process.env.GOOGLE_SHEETS_WEBHOOK_URL
+);
   const webhook=process.env.GOOGLE_SHEETS_WEBHOOK_URL;if(!webhook)return NextResponse.json({error:"Order system is not configured yet."},{status:500});
   const response=await fetch(webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId,name,phone,email,wilaya,city,address,quantity,cardPrice:CARD_PRICE,deliveryFee,total,paymentMethod:"Cash on Delivery",status:"Pending",createdAt:new Date().toISOString()}),cache:"no-store"});
   if(!response.ok)return NextResponse.json({error:"Could not save your order. Please try again."},{status:502});
