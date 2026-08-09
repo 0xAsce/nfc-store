@@ -1,4 +1,4 @@
-export const CARD_PRICE=1500;
+export const CARD_PRICE=1950;
 export const wilayas=[
 {name:"Adrar",fee:900},{name:"Chlef",fee:600},{name:"Laghouat",fee:700},{name:"Oum El Bouaghi",fee:600},
 {name:"Batna",fee:600},{name:"Béjaïa",fee:600},{name:"Biskra",fee:700},{name:"Béchar",fee:900},

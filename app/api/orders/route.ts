@@ -11,7 +11,7 @@ export async function POST(request:Request){
   if(!Number.isInteger(quantity)||quantity<1||quantity>20)return NextResponse.json({error:"Invalid quantity."},{status:400});
   const deliveryFee=getDeliveryFee(wilaya); if(!deliveryFee)return NextResponse.json({error:"Invalid Wilaya."},{status:400});
   if(body.paymentMethod!=="Cash on Delivery")return NextResponse.json({error:"Invalid payment method."},{status:400});
-  const total=CARD_PRICE*quantity+deliveryFee;const orderId=`NDC-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
+  const total=CARD_PRICE*quantity+deliveryFee;const orderId=`nfc-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
   console.log(
   "Google Sheets URL configured:",
   !!process.env.GOOGLE_SHEETS_WEBHOOK_URL
