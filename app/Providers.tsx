@@ -43,7 +43,7 @@ type ContextType = {
 const Context = createContext<ContextType | null>(null);
 
 export function Providers({children}:{children:React.ReactNode}) {
-  const [language,setLanguageState]=useState<Language>("en");
+  const [language,setLanguageState]=useState<Language>("ar");
   const [theme,setThemeState]=useState<Theme>("light");
 
   useEffect(()=>{
