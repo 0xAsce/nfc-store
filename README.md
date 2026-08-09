@@ -1,9 +1,9 @@
-# ndc Card Store — updated
+# nfc Card Store — updated
 
-Simple Next.js ndc card store.
+Simple Next.js nfc card store.
 
 ## Features
-- ndc card price: 1,500 DA
+- nfc card price: 1,500 DA
 - Wilaya-based delivery fees
 - Cash on delivery
 - Google Sheets order storage
