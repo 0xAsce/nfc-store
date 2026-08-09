@@ -3,8 +3,8 @@ import "./globals.css";
 import { Providers } from "./Providers";
 
 export const metadata: Metadata = {
-  title: "nfc Store",
-  description: "Order nfc cards with cash on delivery."
+  title: "ndc Store",
+  description: "Order ndc cards with cash on delivery."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -7,9 +7,9 @@ type Theme = "light" | "dark";
 
 const translations = {
   en: {
-    store:"nfc Store", cashOnDelivery:"Cash on delivery",
-    title:"Your nfc card, delivered.",
-    description:"Order your nfc card online. Fill in your delivery details and pay when your order arrives.",
+    store:"ndc Store", cashOnDelivery:"Cash on delivery",
+    title:"Your ndc card, delivered.",
+    description:"Order your ndc card online. Fill in your delivery details and pay when your order arrives.",
     buyNow:"Buy now", completeOrder:"Complete your order", deliveryInfo:"Delivery information",
     fullName:"Full name", phone:"Phone number", email:"Email (optional)",
     wilaya:"Wilaya", city:"City / Commune", address:"Delivery address", quantity:"Quantity",
@@ -17,13 +17,13 @@ const translations = {
     orderSummary:"Order summary", delivery:"Delivery", total:"Total",
     placeOrder:"Place order", placingOrder:"Placing order...", selectWilaya:"Select your Wilaya",
     orderReceived:"Order received!", thankYou:"Thank you. We will contact you to confirm your order before delivery.",
-    backToStore:"Back to store", order:"Order", card:"nfc Card", cardPrice:"Card price",
+    backToStore:"Back to store", order:"Order", card:"ndc Card", cardPrice:"Card price",
     required:"Required fields are marked with *", invalidOrder:"Unable to place order. Please try again."
   },
   ar: {
-    store:"متجر nfc", cashOnDelivery:"الدفع عند الاستلام",
-    title:"بطاقة nfc الخاصة بك، أينما كنت.",
-    description:"اطلب بطاقة nfc عبر الإنترنت. أدخل معلومات التوصيل وادفع عند وصول طلبك.",
+    store:"متجر ndc", cashOnDelivery:"الدفع عند الاستلام",
+    title:"بطاقة ndc الخاصة بك، أينما كنت.",
+    description:"اطلب بطاقة ndc عبر الإنترنت. أدخل معلومات التوصيل وادفع عند وصول طلبك.",
     buyNow:"اشترِ الآن", completeOrder:"إتمام الطلب", deliveryInfo:"معلومات التوصيل",
     fullName:"الاسم الكامل", phone:"رقم الهاتف", email:"البريد الإلكتروني (اختياري)",
     wilaya:"الولاية", city:"المدينة / البلدية", address:"عنوان التوصيل", quantity:"الكمية",
@@ -31,7 +31,7 @@ const translations = {
     orderSummary:"ملخص الطلب", delivery:"التوصيل", total:"المجموع",
     placeOrder:"تأكيد الطلب", placingOrder:"جاري إرسال الطلب...", selectWilaya:"اختر الولاية",
     orderReceived:"تم استلام طلبك!", thankYou:"شكراً لك. سنتصل بك لتأكيد طلبك قبل التوصيل.",
-    backToStore:"العودة إلى المتجر", order:"الطلب", card:"بطاقة nfc", cardPrice:"سعر البطاقة",
+    backToStore:"العودة إلى المتجر", order:"الطلب", card:"بطاقة ndc", cardPrice:"سعر البطاقة",
     required:"الحقول المطلوبة تحمل علامة *", invalidOrder:"تعذر إرسال الطلب. حاول مرة أخرى."
   }
 };
