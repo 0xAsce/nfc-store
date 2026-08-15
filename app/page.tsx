@@ -1,6 +1,6 @@
  "use client";
 import Link from "next/link";
-import { CARD_PRICE,formatDA } from "@/lib/delivery";
+import { CARD_PRICE,ORIGINAL_CARD_PRICE,formatDA } from "@/lib/delivery";
 import { useApp } from "./Providers";
 import SettingsButtons from "@/components/SettingsButtons";
 
@@ -18,7 +18,37 @@ export default function Home(){
           <h1 className="hero-title">{t("title")}</h1>
           <p className="muted" style={{fontSize:18,lineHeight:1.7,maxWidth:560}}>{t("description")}</p>
           <div style={{display:"flex",alignItems:"center",gap:18,margin:"28px 0"}}>
-            <strong style={{fontSize:30}}>{formatDA(CARD_PRICE)}</strong><span className="muted">+ {t("delivery").toLowerCase()}</span>
+            <div style={{ textAlign: "center" }}>
+  <div
+    style={{
+      textDecoration: "line-through",
+      opacity: 0.55,
+      fontSize: 16,
+    }}
+  >
+    {formatDA(ORIGINAL_CARD_PRICE)}
+  </div>
+
+  <div
+    style={{
+      fontSize: 28,
+      fontWeight: 800,
+    }}
+  >
+    {formatDA(CARD_PRICE)}
+  </div>
+
+  <div
+    style={{
+      marginTop: 5,
+      fontSize: 13,
+      fontWeight: 600,
+    }}
+  >
+    🏷️ عرض ترويجي — وفّر{" "}
+    {formatDA(ORIGINAL_CARD_PRICE - CARD_PRICE)}
+  </div>
+</div><span className="muted">+ {t("delivery").toLowerCase()}</span>
           </div>
           <Link href="/checkout" className="btn btn-primary" style={{textDecoration:"none",minWidth:180}}>{t("buyNow")}</Link>
         </div>
