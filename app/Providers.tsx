@@ -8,6 +8,9 @@ type Theme = "light" | "dark";
 const translations = {
   en: {
     store:"nfc Store", cashOnDelivery:"Cash on delivery",
+    deliveryLocation: "Where should we deliver your order?",
+    homeDelivery: "Home delivery",
+    nearestDesk: "Nearest delivery desk",
     title:"Your nfc card, delivered.",
     description:"Order your nfc card online. Fill in your delivery details and pay when your order arrives.",
     buyNow:"Buy now", completeOrder:"Complete your order", deliveryInfo:"Delivery information",
@@ -23,6 +26,9 @@ const translations = {
   ar: {
     store:"متجر nfc", cashOnDelivery:"الدفع عند الاستلام",
     title:"بطاقة nfc الخاصة بك، أينما كنت.",
+    deliveryLocation: "أين تريد استلام طلبك؟",
+    homeDelivery: "التوصيل إلى المنزل",
+    nearestDesk: "أقرب مكتب توصيل",
     description:"اطلب بطاقة nfc عبر الإنترنت. أدخل معلومات التوصيل وادفع عند وصول طلبك.",
     buyNow:"اشترِ الآن", completeOrder:"إتمام الطلب", deliveryInfo:"معلومات التوصيل",
     fullName:"الاسم الكامل", phone:"رقم الهاتف", email:"البريد الإلكتروني (اختياري)",
