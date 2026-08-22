@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { CARD_PRICE,ORIGINAL_CARD_PRICE, getDeliveryFee } from "@/lib/delivery";
+import {
+  CARD_PRICE,
+  DeliveryMethod,
+  getDeliveryFee,
+  getDeliveryFeeForType,
+} from "@/lib/delivery";
 
 export const runtime = "nodejs";
 
@@ -33,56 +38,34 @@ export async function POST(request: Request) {
     const quantity = Number(body.quantity);
 
     // Required fields
-    if (
-      !name ||
-      !phone ||
-      !wilaya ||
-      !city ||
-      !deliveryMethod
-    ) {
+    if (!name || !phone || !wilaya || !city || !deliveryMethod) {
       return NextResponse.json(
-        {
-          error: "Please complete all required fields.",
-        },
+        { error: "Please complete all required fields." },
         { status: 400 }
       );
     }
 
-    // Validate delivery method
-    if (
-      deliveryMethod !== "Home" &&
-      deliveryMethod !== "Desk"
-    ) {
+    // Validate delivery method — only "Home" or "Desk" are accepted
+    if (deliveryMethod !== "Home" && deliveryMethod !== "Desk") {
       return NextResponse.json(
-        {
-          error: "Invalid delivery method.",
-        },
+        { error: "Invalid delivery method." },
         { status: 400 }
       );
     }
 
     // Validate quantity
-    if (
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > 20
-    ) {
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
       return NextResponse.json(
-        {
-          error: "Invalid quantity.",
-        },
+        { error: "Invalid quantity." },
         { status: 400 }
       );
     }
 
-    // Get delivery fee
-    const deliveryFee = getDeliveryFee(wilaya);
-
-    if (deliveryFee === undefined || deliveryFee === null) {
+    // Validate wilaya — must be a known wilaya
+    const wilayaBase = getDeliveryFee(wilaya);
+    if (wilayaBase === 0) {
       return NextResponse.json(
-        {
-          error: "Invalid Wilaya.",
-        },
+        { error: "Invalid Wilaya." },
         { status: 400 }
       );
     }
@@ -90,19 +73,18 @@ export async function POST(request: Request) {
     // Payment method
     if (body.paymentMethod !== "Cash on Delivery") {
       return NextResponse.json(
-        {
-          error: "Invalid payment method.",
-        },
+        { error: "Invalid payment method." },
         { status: 400 }
       );
     }
 
-    // Calculate total
-    const delivery = wilaya ? getDeliveryFee(wilaya) || 0 : 0;
-    const originalSubtotal = ORIGINAL_CARD_PRICE * quantity;
+    // Server calculates the delivery fee — never trust client-provided values
+    const typedMethod = deliveryMethod as DeliveryMethod;
+    const deliveryFee = getDeliveryFeeForType(wilaya, typedMethod);
+
+    // Calculate totals server-side
     const subtotal = CARD_PRICE * quantity;
-    const savings = originalSubtotal - subtotal;
-    const total = subtotal + delivery;
+    const total = subtotal + deliveryFee;
 
     // Generate order ID
     const orderId = `nfc-${crypto
@@ -111,28 +93,20 @@ export async function POST(request: Request) {
       .toUpperCase()}`;
 
     // Google Sheets webhook
-    const webhook =
-      process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+    const webhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
 
     if (!webhook) {
-      console.error(
-        "GOOGLE_SHEETS_WEBHOOK_URL is missing"
-      );
+      console.error("GOOGLE_SHEETS_WEBHOOK_URL is missing");
 
       return NextResponse.json(
-        {
-          error:
-            "Order system is not configured yet.",
-        },
+        { error: "Order system is not configured yet." },
         { status: 500 }
       );
     }
 
     const response = await fetch(webhook, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         orderId,
         name,
@@ -140,7 +114,8 @@ export async function POST(request: Request) {
         email,
         wilaya,
         city,
-        deliveryMethod,
+        // deliveryType matches the column name in Code.gs ("Delivery Type")
+        deliveryType: deliveryMethod,
         quantity,
         cardPrice: CARD_PRICE,
         deliveryFee,
@@ -160,10 +135,7 @@ export async function POST(request: Request) {
       );
 
       return NextResponse.json(
-        {
-          error:
-            "Could not save your order. Please try again.",
-        },
+        { error: "Could not save your order. Please try again." },
         { status: 502 }
       );
     }
@@ -177,9 +149,7 @@ export async function POST(request: Request) {
     console.error("ORDER API ERROR:", error);
 
     return NextResponse.json(
-      {
-        error: "Invalid request.",
-      },
+      { error: "Invalid request." },
       { status: 400 }
     );
   }

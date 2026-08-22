@@ -4,8 +4,9 @@ import { FormEvent, useState } from "react";
 import {
   CARD_PRICE,
   ORIGINAL_CARD_PRICE,
+  DeliveryMethod,
   formatDA,
-  getDeliveryFee,
+  getDeliveryFeeForType,
   wilayas,
 } from "@/lib/delivery";
 import { useRouter } from "next/navigation";
@@ -17,12 +18,16 @@ export default function CheckoutForm() {
 
   const [quantity, setQuantity] = useState(1);
   const [wilaya, setWilaya] = useState("");
-  const [deliveryMethod, setDeliveryMethod] = useState("Home");
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("Home");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Delivery fee
-  const delivery = wilaya ? getDeliveryFee(wilaya) || 0 : 0;
+  // Delivery fee based on wilaya + selected delivery type
+  const delivery = wilaya ? getDeliveryFeeForType(wilaya, deliveryMethod) : 0;
+
+  // Per-type fee preview shown on the buttons (only when a wilaya is selected)
+  const homeFeePreview = wilaya ? getDeliveryFeeForType(wilaya, "Home") : null;
+  const deskFeePreview = wilaya ? getDeliveryFeeForType(wilaya, "Desk") : null;
 
   // Prices
   const originalSubtotal = ORIGINAL_CARD_PRICE * quantity;
@@ -157,7 +162,7 @@ export default function CheckoutForm() {
                 key={w.name}
                 value={w.name}
               >
-                {w.name} — {formatDA(w.fee)}
+                {w.name}
               </option>
             ))}
           </select>
@@ -185,8 +190,14 @@ export default function CheckoutForm() {
               }
               style={{
                 flex: 1,
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 16px",
+                minHeight: 64,
                 border:
-                  "1px solid var(--border)",
+                  "2px solid " + (deliveryMethod === "Home"
+                    ? "var(--primary)"
+                    : "var(--border)"),
                 background:
                   deliveryMethod === "Home"
                     ? "var(--primary)"
@@ -197,7 +208,12 @@ export default function CheckoutForm() {
                     : "inherit",
               }}
             >
-              🏠 {t("homeDelivery")}
+              <span>🏠 {t("homeDelivery")}</span>
+              <span style={{ fontSize: 12, fontWeight: 400, opacity: 0.85 }}>
+                {homeFeePreview !== null
+                  ? formatDA(homeFeePreview)
+                  : "—"}
+              </span>
             </button>
 
             {/* DESK */}
@@ -209,8 +225,14 @@ export default function CheckoutForm() {
               }
               style={{
                 flex: 1,
+                flexDirection: "column",
+                gap: 4,
+                padding: "12px 16px",
+                minHeight: 64,
                 border:
-                  "1px solid var(--border)",
+                  "2px solid " + (deliveryMethod === "Desk"
+                    ? "var(--primary)"
+                    : "var(--border)"),
                 background:
                   deliveryMethod === "Desk"
                     ? "var(--primary)"
@@ -221,7 +243,12 @@ export default function CheckoutForm() {
                     : "inherit",
               }}
             >
-              🏢 {t("nearestDesk")}
+              <span>🏢 {t("nearestDesk")}</span>
+              <span style={{ fontSize: 12, fontWeight: 400, opacity: 0.85 }}>
+                {deskFeePreview !== null
+                  ? formatDA(deskFeePreview)
+                  : "—"}
+              </span>
             </button>
           </div>
         </div>
@@ -416,21 +443,20 @@ export default function CheckoutForm() {
         <div
           style={{
             display: "flex",
-            justifyContent:
-              "space-between",
+            justifyContent: "space-between",
             padding: "12px 0",
-            borderBottom:
-              "1px solid var(--border)",
+            borderBottom: "1px solid var(--border)",
           }}
         >
           <span>
-            {t("delivery")}
+            {t("delivery")}{" "}
+            <span className="muted" style={{ fontSize: 12, fontWeight: 400 }}>
+              ({deliveryMethod === "Home" ? t("homeDelivery") : t("nearestDesk")})
+            </span>
           </span>
 
           <strong>
-            {wilaya
-              ? formatDA(delivery)
-              : "—"}
+            {wilaya ? formatDA(delivery) : "—"}
           </strong>
         </div>
 
@@ -438,8 +464,7 @@ export default function CheckoutForm() {
         <div
           style={{
             display: "flex",
-            justifyContent:
-              "space-between",
+            justifyContent: "space-between",
             paddingTop: 18,
             fontSize: 20,
           }}
