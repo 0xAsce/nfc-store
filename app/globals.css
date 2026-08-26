@@ -51,6 +51,8 @@ textarea.field { padding-top:12px; min-height:90px; resize:vertical; }
 .hero-title { font-size:clamp(38px,6vw,64px); line-height:1.02; margin:0 0 20px; letter-spacing:-2px; }
 .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:55px; }
 .checkout-grid { display:grid; grid-template-columns:1.4fr .8fr; gap:24px; }
+.checkout-grid .summary { order:2; }
+.checkout-grid .form-main { order:1; }
 .form-two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 .form-city { display:grid; grid-template-columns:1fr 1.5fr; gap:16px; }
 .summary { height:fit-content; position:sticky; top:20px; }
@@ -61,6 +63,7 @@ html[dir="rtl"] .card { }
   .container { width:min(100% - 20px,1100px); }
   .hero { padding:45px 0 60px; }
   .hero-grid,.checkout-grid { grid-template-columns:1fr; }
+  .checkout-grid .summary, .checkout-grid .form-main { order:unset; }
   .hero-grid { gap:30px; }
   .features { grid-template-columns:1fr; margin-top:35px; }
   .form-two,.form-city { grid-template-columns:1fr; }

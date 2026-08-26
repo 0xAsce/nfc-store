@@ -89,8 +89,100 @@ export default function CheckoutForm() {
 
   return (
     <form onSubmit={submit} className="checkout-grid">
+       <aside
+        className="card summary"
+        style={{ padding: 25 }}
+      >
+        <h2 style={{ marginTop: 0 }}>
+          {t("orderSummary")}
+        </h2>
+
+        {/* CARD + PROMOTION */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            padding: "12px 0",
+          }}
+        >
+          <span>
+            {t("card")} × {quantity}
+          </span>
+
+          <div
+            style={{ textAlign: "right" }}
+          >
+            {/* ORIGINAL PRICE */}
+            <div
+              style={{
+                textDecoration:
+                  "line-through",
+                opacity: 0.55,
+                fontSize: 14,
+              }}
+            >
+              {formatDA(originalSubtotal)}
+            </div>
+
+            {/* PROMOTIONAL PRICE */}
+            <strong>
+              {formatDA(subtotal)}
+            </strong>
+
+            {/* SAVINGS */}
+            <div
+              style={{
+                fontSize: 12,
+                marginTop: 3,
+              }}
+            >
+              🏷️ عرض ترويجي — وفّر{" "}
+              {formatDA(savings)}
+            </div>
+          </div>
+        </div>
+
+        {/* DELIVERY */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            padding: "12px 0",
+            borderBottom: "1px solid var(--border)",
+          }}
+        >
+          <span>
+            {t("delivery")}{" "}
+            <span className="muted" style={{ fontSize: 12, fontWeight: 400 }}>
+              ({deliveryMethod === "Home" ? t("homeDelivery") : t("nearestDesk")})
+            </span>
+          </span>
+
+          <strong>
+            {wilaya ? formatDA(delivery) : "—"}
+          </strong>
+        </div>
+
+        {/* TOTAL */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            paddingTop: 18,
+            fontSize: 20,
+          }}
+        >
+          <strong>
+            {t("total")}
+          </strong>
+
+          <strong>
+            {formatDA(total)}
+          </strong>
+        </div>
+      </aside>
       {/* LEFT SIDE */}
-      <div className="card" style={{ padding: 25 }}>
+      <div className="card form-main" style={{ padding: 25 }}>
         <h2 style={{ marginTop: 0 }}>
           {t("deliveryInfo")}
         </h2>
@@ -381,103 +473,12 @@ export default function CheckoutForm() {
         >
           {loading
             ? t("placingOrder")
-            : t("placeOrder")}
+            : `${t("placeOrder")} — ${formatDA(total)}`}
         </button>
       </div>
 
       {/* RIGHT SIDE - ORDER SUMMARY */}
-      <aside
-        className="card summary"
-        style={{ padding: 25 }}
-      >
-        <h2 style={{ marginTop: 0 }}>
-          {t("orderSummary")}
-        </h2>
-
-        {/* CARD + PROMOTION */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            padding: "12px 0",
-          }}
-        >
-          <span>
-            {t("card")} × {quantity}
-          </span>
-
-          <div
-            style={{ textAlign: "right" }}
-          >
-            {/* ORIGINAL PRICE */}
-            <div
-              style={{
-                textDecoration:
-                  "line-through",
-                opacity: 0.55,
-                fontSize: 14,
-              }}
-            >
-              {formatDA(originalSubtotal)}
-            </div>
-
-            {/* PROMOTIONAL PRICE */}
-            <strong>
-              {formatDA(subtotal)}
-            </strong>
-
-            {/* SAVINGS */}
-            <div
-              style={{
-                fontSize: 12,
-                marginTop: 3,
-              }}
-            >
-              🏷️ عرض ترويجي — وفّر{" "}
-              {formatDA(savings)}
-            </div>
-          </div>
-        </div>
-
-        {/* DELIVERY */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            padding: "12px 0",
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
-          <span>
-            {t("delivery")}{" "}
-            <span className="muted" style={{ fontSize: 12, fontWeight: 400 }}>
-              ({deliveryMethod === "Home" ? t("homeDelivery") : t("nearestDesk")})
-            </span>
-          </span>
-
-          <strong>
-            {wilaya ? formatDA(delivery) : "—"}
-          </strong>
-        </div>
-
-        {/* TOTAL */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            paddingTop: 18,
-            fontSize: 20,
-          }}
-        >
-          <strong>
-            {t("total")}
-          </strong>
-
-          <strong>
-            {formatDA(total)}
-          </strong>
-        </div>
-      </aside>
+     
     </form>
   );
 }
